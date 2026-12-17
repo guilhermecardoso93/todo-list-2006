@@ -1,10 +1,10 @@
-import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import React from "react";
 
-export const ContainerVariants = cva("mx-auto", {
+export const containerVariants = cva("mx-auto", {
   variants: {
     size: {
-      md: "w-[31.rem] px-2",
+      md: "max-w-[31.5rem] px-2",
     },
   },
   defaultVariants: {
@@ -13,21 +13,20 @@ export const ContainerVariants = cva("mx-auto", {
 });
 
 interface ContainerProps
-  extends VariantProps<typeof ContainerVariants>, React.ComponentProps<"div"> {
+  extends VariantProps<typeof containerVariants>, React.ComponentProps<"div"> {
   as?: keyof React.JSX.IntrinsicElements;
 }
 
 export default function Container({
   as = "div",
-  size,
-  children,
   className,
+  children,
   ...props
 }: ContainerProps) {
   return React.createElement(
     as,
     {
-      className: ContainerVariants({ size: "md", className }),
+      className: containerVariants({ size: "md", className }),
       ...props,
     },
     children,
